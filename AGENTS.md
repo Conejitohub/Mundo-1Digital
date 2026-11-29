@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game architecture
+- Keep educational challenge data and progression/password rules in a browser-safe module with focused tests, so content and rules can be checked independently of the interface.
+- Keep adventure progress in React session state and password validation entirely in the browser; there is no persistence or network submission for the exercise.

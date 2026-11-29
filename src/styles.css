@@ -1,156 +1,23 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
-@import "tailwindcss" source(none);
-@source "../src";
+@import "tailwindcss";
 @import "tw-animate-css";
-
+@source "../src";
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Nunito Sans", sans-serif;
+  --font-display: "Nunito", sans-serif;
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--foreground); --color-border: var(--border); --color-input: var(--border); --color-ring: var(--primary); --color-card: var(--card); --color-card-foreground: var(--foreground); --color-popover: var(--card); --color-popover-foreground: var(--foreground); --color-destructive: var(--destructive); --color-destructive-foreground: var(--primary-foreground);
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
 }
-
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+ --background: oklch(.98 .009 190); --foreground: oklch(.3 .045 206); --primary: oklch(.55 .13 167); --primary-foreground: oklch(1 0 0); --secondary: oklch(.95 .03 170); --muted: oklch(.96 .012 190); --muted-foreground: oklch(.54 .025 207); --accent: oklch(.94 .034 180); --border: oklch(.91 .02 188); --card: oklch(1 0 0); --destructive: oklch(.56 .18 22);
+ --aqua: oklch(.59 .12 209); --sky: oklch(.94 .04 207); --gold: oklch(.73 .15 81); --pink: oklch(.64 .18 351); --pink-soft: oklch(.95 .035 348); --blue: oklch(.59 .13 248); --blue-soft: oklch(.94 .035 240); --lime: oklch(.75 .17 132); --violet: oklch(.59 .16 300); --violet-soft: oklch(.95 .026 299); --good: oklch(.48 .13 157); --good-soft: oklch(.94 .04 153); --bad-soft: oklch(.96 .023 23); --overlay: oklch(.25 .055 202 / .52); --map-ink: oklch(.28 .075 212); --glass: oklch(1 0 0 / .92); --shadow: 0 5px 20px oklch(.34 .06 190 / .06); --button-shine: linear-gradient(180deg,oklch(.64 .14 161),oklch(.53 .13 166)); --map-shade: linear-gradient(0deg,oklch(.28 .09 218 / .38),transparent 22%,transparent 80%,oklch(.36 .1 217 / .15));
 }
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
-@layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
-}
+*{box-sizing:border-box;border-color:var(--border)} body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;letter-spacing:0}h1,h2,h3,strong,.brand{font-family:var(--font-display)}button,a,input{-webkit-tap-highlight-color:transparent}button{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}a{text-decoration:none;color:inherit}h1,h2,h3,p{margin:0}.topbar{height:82px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--border);gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;line-height:1.1}.brand-accent{color:var(--primary)}.brand small{display:block;font-size:8px;letter-spacing:1.5px;margin-top:7px;color:var(--muted-foreground);font-family:var(--font-sans);font-weight:700}.brand-symbol{width:39px;height:43px;position:relative;display:grid;place-items:center;background:var(--secondary);border:1px solid var(--border);border-radius:11px;color:var(--primary)}.brand-symbol svg:last-child{position:absolute;right:1px;top:2px}.top-nav{display:flex;gap:18px}.top-nav button{height:82px;border-radius:0;color:var(--muted-foreground);font-weight:700;font-size:13px}.top-nav .nav-current{color:var(--primary);border-bottom:3px solid var(--primary)}.top-right{display:flex;align-items:center;gap:17px}.points-counter{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}.points-counter svg{fill:var(--gold);color:var(--gold)}.points-counter span{font-weight:500;color:var(--muted-foreground);font-size:12px}.profile-avatar{width:36px;height:36px;overflow:hidden;border-radius:50%;background:var(--sky);border:2px solid var(--border)}.profile-avatar img{width:33px}.main-layout{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1600px;margin:auto}.journey-sidebar{background:var(--card);border-right:1px solid var(--border);padding:30px 20px 20px;display:flex;flex-direction:column;min-height:calc(100vh - 82px)}.explorer{text-align:center;position:relative}.explorer-portrait{width:94px;height:94px;border:5px solid var(--card);outline:1px solid var(--border);border-radius:50%;background:var(--sky);overflow:hidden;margin:0 auto 15px}.explorer-portrait img{width:74px;margin-top:4px}.online-dot{position:absolute;width:13px;height:13px;background:var(--lime);border:3px solid var(--card);border-radius:50%;top:71px;left:calc(50% + 27px)}.explorer h2{font-size:18px;font-weight:800}.explorer p{font-size:11px;color:var(--muted-foreground);margin:5px 0 12px}.rank{display:inline-flex;gap:5px;align-items:center;padding:5px 10px;background:var(--secondary);color:var(--primary);border:1px solid var(--border);font-weight:700;border-radius:20px;font-size:10px}.sidebar-progress{margin:29px 0 19px}.sidebar-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px}.sidebar-progress span{color:var(--muted-foreground)}.progress-track{height:7px;border-radius:8px;background:var(--muted);margin:10px 0;overflow:hidden}.progress-fill{height:100%;background:var(--primary);transition:width .5s}.progress-0{width:4%}.progress-1{width:25%}.progress-2{width:50%}.progress-3{width:75%}.progress-4{width:100%}.sidebar-progress p{font-size:10px;color:var(--muted-foreground)}.world-navigation{display:flex;flex-direction:column;gap:10px}.world-color-0{--world-color:var(--pink);--world-soft:var(--pink-soft)}.world-color-1{--world-color:var(--aqua);--world-soft:var(--sky)}.world-color-2{--world-color:var(--blue);--world-soft:var(--blue-soft)}.world-color-3{--world-color:var(--violet);--world-soft:var(--violet-soft)}.world-navigation .world-nav{height:80px;padding:10px 8px;width:100%;justify-content:flex-start;gap:9px;white-space:normal;text-align:left;opacity:1}.world-nav-current{background:var(--secondary);border:1px solid var(--border)}.world-nav-icon{width:34px;height:38px;display:grid;place-items:center;border-radius:8px;color:var(--world-color);background:var(--world-soft);flex-shrink:0}.world-nav-icon svg{width:19px;height:19px}.world-nav>span:nth-child(2){flex:1;min-width:0}.world-nav small{display:block;font-size:8px;letter-spacing:1.1px;color:var(--muted-foreground)}.world-nav strong{display:block;font-size:11px;font-weight:800;margin-top:4px}.world-nav em{display:block;font-size:9px;font-style:normal;font-weight:400;color:var(--muted-foreground);margin-top:4px}.world-nav-current em{color:var(--primary)}.world-nav .nav-lock{width:12px;height:12px;color:var(--muted-foreground);flex-shrink:0}.mission-note{background:var(--sky);border:1px solid var(--border);border-radius:8px;padding:17px;margin-top:25px}.mission-note>span{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:800;letter-spacing:1px;color:var(--aqua)}.mission-note p{font-size:11px;line-height:1.8;margin-top:9px}.note-stars{text-align:center;color:var(--aqua);font-size:17px;letter-spacing:13px;margin-top:10px}.sidebar-bottom{display:flex;gap:7px;color:var(--muted-foreground);font-size:9px;margin-top:auto;padding-top:32px;align-items:center;white-space:nowrap}.adventure-main{padding:32px 32px 0;min-width:0}.page-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px}.eyebrow{font-size:9px;font-weight:800;color:var(--primary);letter-spacing:1.5px;display:flex;gap:7px;align-items:center}.eyebrow>span{width:6px;height:6px;background:var(--primary);border-radius:50%}h1{font-size:32px;font-weight:900;line-height:1.25;margin:9px 0}h1>span{color:var(--primary)}.page-heading p{font-size:12px;color:var(--muted-foreground)}.journey-badge{white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--primary);background:var(--secondary);border:1px solid var(--border);padding:8px 12px;border-radius:20px}.world-map{position:relative;width:100%;aspect-ratio:1.85;overflow:hidden;border-radius:8px;border:1px solid var(--border);isolation:isolate}.landscape{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2}.world-map:after{content:"";position:absolute;inset:0;background:var(--map-shade);z-index:-1;pointer-events:none}.map-top{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;color:var(--map-ink);font-weight:800;font-size:9px;letter-spacing:.6px}.map-top>span{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--glass);border-radius:5px}.live-dot{width:5px;height:5px;border-radius:50%;background:var(--primary)}.map-location{position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center}.map-location-0{left:8%;top:50%}.map-location-1{left:31%;top:23%}.map-location-2{left:58%;top:45%}.map-location-3{right:3%;top:8%}.map-location .map-marker{width:46px;height:46px;border-radius:50%;border:3px solid var(--card);color:var(--world-color);background:var(--world-soft);box-shadow:0 4px 0 var(--world-color),var(--shadow);padding:0;transition:transform .2s}.map-marker:hover{transform:translateY(-4px)}.map-marker svg{width:22px;height:22px}.map-marker.marker-locked{color:var(--muted-foreground);opacity:1;background:var(--glass);box-shadow:0 3px 0 var(--border)}.map-label{margin-top:10px;padding:7px 12px;min-width:125px;background:var(--glass);border:1px solid var(--card);border-radius:6px;box-shadow:var(--shadow)}.map-label small{display:block;font-size:7px;color:var(--muted-foreground);letter-spacing:1px}.map-label strong{display:block;font-size:11px;font-weight:900;margin-top:3px}.map-label em{font-size:9px;font-style:normal;display:block;color:var(--primary);font-weight:800;margin-top:3px}.map-explorer{position:absolute;height:92px;left:7%;bottom:15%;filter:drop-shadow(0 4px 2px var(--overlay));image-rendering:pixelated;animation:bob 3s ease-in-out infinite}.map-bottom{position:absolute;bottom:14px;left:18px;right:18px;display:flex;justify-content:space-between;color:var(--primary-foreground);font-size:10px}.map-bottom>span{display:flex;align-items:center;gap:6px}.quest-banner{display:flex;gap:16px;align-items:center;padding:22px 2px;border-bottom:1px solid var(--border)}.quest-icon{width:47px;height:47px;display:grid;place-items:center;background:var(--secondary);color:var(--primary);border-radius:50%;flex-shrink:0}.quest-banner>div{flex:1}.quest-banner>div>span{font-size:8px;font-weight:800;letter-spacing:1.3px;color:var(--primary)}.quest-banner h2{font-size:18px;font-weight:800;margin-top:5px}.quest-banner p{color:var(--muted-foreground);font-size:10px;margin-top:5px}.adventure-button{background:var(--button-shine);color:var(--primary-foreground);border:1px solid var(--primary);box-shadow:0 3px 0 var(--good),inset 0 1px 0 oklch(1 0 0 / .3);font-weight:800;font-size:12px;min-height:42px;padding:10px 19px;border-radius:6px}.adventure-button:hover{filter:brightness(1.07);transform:translateY(-1px)}.adventure-button:active{transform:translateY(2px);box-shadow:none}.glass-button{background:var(--glass);color:var(--foreground);border:1px solid var(--border)}.worlds-section-heading{display:flex;align-items:center;justify-content:space-between;margin:25px 0 15px}.worlds-section-heading h2{font-size:17px;font-weight:800}.worlds-section-heading>span{font-size:10px;color:var(--muted-foreground)}.world-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.world-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}.card-art{height:86px;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--world-soft);color:var(--world-color)}.card-art>svg{width:39px;height:39px;filter:drop-shadow(0 4px 0 var(--card));stroke-width:1.6}.card-art:before,.card-art:after{content:"";position:absolute;bottom:-20px;width:130px;height:50px;border-radius:50%;background:color-mix(in oklch,var(--world-color) 10%,var(--world-soft));transform:rotate(-15deg);left:-15px}.card-art:after{left:auto;right:-50px;bottom:-5px}.card-number{position:absolute;left:11px;top:10px;font-size:8px;font-weight:800;padding:3px 5px;background:var(--glass);border-radius:4px}.art-sparkle{position:absolute;right:24px;top:16px;font-size:21px;color:var(--gold)}.card-content{padding:13px 13px 8px}.card-content>span{font-size:8px;color:var(--world-color);font-weight:800}.card-content h3{font-size:12px;font-weight:900;margin:4px 0 7px}.card-content p{font-size:9px;line-height:1.6;min-height:30px;color:var(--muted-foreground)}.card-content button{padding:8px 0;justify-content:space-between;width:100%;font-size:9px;color:var(--world-color);height:32px}.card-content button:disabled{opacity:.7;color:var(--muted-foreground)}.card-content button svg{width:12px;height:12px}.page-footer{display:flex;justify-content:space-between;padding:24px 0 18px;font-size:9px;color:var(--muted-foreground)}.page-footer span{display:flex;align-items:center;gap:5px}.page-footer span:last-child svg{color:var(--pink)}
+.modal-backdrop{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(7px);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}.game-dialog{background:var(--card);border-radius:8px;box-shadow:var(--shadow);width:570px;max-width:100%;max-height:calc(100dvh - 48px);overflow:auto;padding:28px;position:relative;border-top:5px solid var(--world-color,var(--primary));animation:appear .25s ease-out}.dialog-top{display:flex;justify-content:space-between;align-items:center;color:var(--world-color);font-size:10px;font-weight:800}.game-dialog h2{font-size:27px;font-weight:900;margin:5px 0 20px}.world-intro{text-align:center}.intro-character{height:150px;display:flex;justify-content:center;gap:40px;background:var(--world-soft);border-radius:8px;padding:10px;margin-bottom:20px}.intro-character img{height:100%;width:auto;object-fit:contain;image-rendering:pixelated}.game-dialog h3{font-size:20px;font-weight:800;line-height:1.5}.game-dialog p{font-size:14px;line-height:1.8;color:var(--muted-foreground);margin:12px 0 20px}.world-intro .adventure-button{margin-bottom:5px}.challenge-progress{display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground);margin-bottom:15px}.challenge-progress>span:last-child{display:flex;gap:5px;align-items:center;color:var(--gold)}.challenge-character{height:115px;display:flex;justify-content:center;background:var(--world-soft);padding:8px;position:relative;border-radius:6px;margin-bottom:17px}.challenge-character img{height:100%;object-fit:contain;image-rendering:pixelated}.support-heart{position:absolute;left:60%;top:30px;color:var(--pink)}.answer-options{display:flex;flex-direction:column;gap:10px;margin-top:20px}.answer-options button{white-space:normal;min-height:47px;height:auto;justify-content:flex-start;padding:12px 16px;text-align:left;font-size:13px;line-height:1.5}.answer-options button:disabled{opacity:1}.answer-options .answer-correct{background:var(--good-soft);border-color:var(--good);color:var(--good)}.answer-options .answer-wrong{background:var(--bad-soft);border-color:var(--destructive);color:var(--destructive)}.feedback{margin-top:20px;padding:18px;border-radius:6px}.feedback-good{background:var(--good-soft);color:var(--good)}.feedback-bad{background:var(--bad-soft);color:var(--destructive)}.feedback p{font-size:12px;margin:6px 0 14px;color:inherit}.river-progress{display:flex;justify-content:center;gap:15px;margin:16px 0;padding:12px;background:var(--sky);border-radius:6px}.river-stone{display:grid;place-items:center;width:30px;height:30px;background:var(--card);border-radius:50%;color:var(--aqua);font-size:12px}.river-stone.crossed{background:var(--primary);color:var(--primary-foreground)}.runner-content{text-align:center}.runner-content p{font-size:12px}.runner-track{display:grid;grid-template-columns:repeat(3,1fr);height:260px;background:var(--secondary);position:relative;border:1px solid var(--border);border-radius:6px;overflow:hidden}.runner-lane{position:relative;border-right:2px dashed var(--border)}.runner-lane:last-of-type{border:0}.runner-girl{position:absolute;height:76px;bottom:10px;left:calc(50% - 17px);image-rendering:pixelated}.runner-obstacle{position:absolute;height:64px;top:55px;left:calc(50% - 19px);image-rendering:pixelated}.runner-obstacle.moving{animation:obstacle 1.6s linear infinite}.runner-tower{position:absolute;top:0;left:0;right:0;background:var(--sky);padding:9px;font-size:9px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--aqua)}.runner-tower svg{width:15px}.runner-controls{display:flex;justify-content:center;align-items:center;gap:30px;margin:15px 0}.runner-controls span{font-size:12px;font-weight:800}.runner-content .collision-message{color:var(--destructive)}.password-content .tower-key{color:var(--gold);display:grid;place-items:center;height:85px;background:var(--violet-soft);border-radius:6px;margin-bottom:18px}.password-content p{font-size:12px}.password-content label{font-size:12px;font-weight:800}.password-input{display:flex;align-items:center;border:1px solid var(--border);border-radius:6px;margin:8px 0 18px}.password-input input{border:0;background:transparent;padding:12px;flex:1;min-width:0;font:inherit;color:var(--foreground)}.password-rules{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:10px}.password-rules li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground)}.password-rules .rule-met{color:var(--good)}.rule-circle{width:16px;height:16px;border:1px solid var(--border);border-radius:50%}.celebration-dialog{text-align:center;border-color:var(--gold)}.celebration-sparkles{font-size:25px;color:var(--gold);letter-spacing:15px}.celebration-dialog h2{margin-top:15px}.secret-box{width:185px;height:155px;margin:25px auto;position:relative;background:var(--secondary);border:4px solid var(--primary);border-radius:8px}.friend-photo{position:absolute;bottom:20px;left:20px;right:20px;height:110px;display:flex;justify-content:center;gap:10px;background:var(--sky);border:7px solid var(--card);transform:rotate(-7deg);transition:transform 1s,opacity 1s}.friend-photo img{height:90px;image-rendering:pixelated}.friend-photo img:nth-child(2){transform:scaleX(-1)}.friend-photo svg{position:absolute;left:40%;top:5px;color:var(--pink);width:18px}.box-lid{position:absolute;inset:-4px;background:var(--button-shine);border:4px solid var(--primary);border-radius:6px;transform:translateY(-100%) rotate(-15deg);transform-origin:bottom left;opacity:0;display:grid;place-items:center;color:var(--gold);transition:transform 1s,opacity .8s}.box-lid svg{width:45px;height:45px}.is-sealed .box-lid{transform:translateY(0) rotate(0);opacity:1}.is-sealed .friend-photo{transform:translateY(15px) scale(.5);opacity:0}.learned-skills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.learned-skills span{display:flex;align-items:center;gap:7px;font-size:12px;background:var(--secondary);color:var(--primary);padding:10px;border-radius:5px}.learned-skills span svg:last-child{margin-left:auto}.info-dialog{text-align:center;border-color:var(--primary)}.info-dialog>svg{color:var(--primary);margin:10px auto}.close-info{position:absolute;right:12px;top:12px}.info-dialog h2{margin-top:15px}.info-dialog p{font-size:13px}.achievement-medal{width:95px;height:95px;margin:10px auto;display:flex;align-items:center;justify-content:center;position:relative;border-radius:50%;background:var(--muted);color:var(--muted-foreground);border:4px double var(--border)}.achievement-medal>svg:last-child{position:absolute;bottom:12px;right:16px}.achievement-medal.earned{background:var(--secondary);color:var(--primary);border-color:var(--gold)}.achievement-medal.earned>svg:last-child{color:var(--gold);fill:var(--gold)}.achievement-list{margin:20px 0}.achievement-list>div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}.achievement-list svg{width:17px;color:var(--primary)}.info-dialog>.adventure-button{margin-right:6px}.info-dialog>.adventure-button+.inline-flex{margin-top:14px}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes obstacle{from{top:55px}to{top:195px}}
+@media(min-width:1500px){.world-map{aspect-ratio:2}.adventure-main{padding:38px 42px 0}.page-heading{margin-bottom:28px}.card-art{height:100px}}
+@media(max-width:1100px){.topbar{padding:0 22px}.main-layout{grid-template-columns:220px minmax(0,1fr)}.journey-sidebar{padding-left:13px;padding-right:13px}.adventure-main{padding:25px 22px 0}.journey-badge{display:none}h1{font-size:28px}.world-map{aspect-ratio:1.6}.quest-banner h2{font-size:15px}.quest-banner p{font-size:9px}.quest-banner{gap:10px}.quest-banner .adventure-button{padding:10px 12px;font-size:10px}.world-cards{gap:10px}.card-content{padding:11px 9px 7px}.card-content h3{font-size:11px}.worlds-section-heading>span{font-size:9px}.world-nav strong{font-size:10px}}
+@media(max-width:800px){.top-nav{display:none}.main-layout{grid-template-columns:1fr}.journey-sidebar{display:none}.topbar{height:70px;padding:0 20px}.brand{font-size:23px}.adventure-main{padding:24px 20px 0}.world-map{aspect-ratio:1.7}.world-cards{gap:12px}.card-content h3{font-size:12px}.quest-banner{padding:22px 0}.quest-banner p{font-size:11px}.quest-banner h2{font-size:17px}.quest-banner .adventure-button{font-size:12px;padding:10px 17px}.page-heading p{font-size:12px}}
+@media(max-width:540px){.topbar{padding:0 14px;gap:10px;height:67px}.brand{font-size:21px;gap:7px}.brand small{font-size:6px;letter-spacing:1px}.brand-symbol{width:32px;height:35px}.top-right{gap:8px}.points-counter{font-size:12px}.points-counter span{display:none}.profile-avatar{display:none}.top-right button{width:28px}.adventure-main{padding:23px 14px 0}.eyebrow{font-size:8px}h1{font-size:26px}.page-heading p{font-size:11px;line-height:1.7;max-width:310px}.page-heading{margin-bottom:17px}.world-map{aspect-ratio:.98}.landscape{object-fit:cover;object-position:51% center}.map-top{left:9px;right:9px;top:10px;font-size:7px}.map-top>span{padding:5px 6px}.map-top>span:last-child{letter-spacing:0;font-size:7px}.map-location-0{left:0%;top:59%}.map-location-1{left:10%;top:23%}.map-location-2{left:48%;top:52%}.map-location-3{right:1%;top:14%}.map-location .map-marker{width:36px;height:36px;border-width:2px}.map-marker svg{width:17px;height:17px}.map-label{padding:5px 7px;min-width:100px;margin-top:7px}.map-label strong{font-size:9px}.map-label small{font-size:6px}.map-label em{font-size:8px}.map-explorer{height:63px;left:8%;bottom:13%}.map-bottom{font-size:8px;left:11px;right:11px}.map-bottom>span:last-child{display:none}.quest-banner{display:grid;grid-template-columns:35px 1fr;gap:10px;padding:19px 0}.quest-icon{width:34px;height:34px}.quest-banner h2{font-size:16px}.quest-banner p{font-size:10px;line-height:1.7}.quest-banner .adventure-button{grid-column:2;justify-self:start;margin-top:4px}.worlds-section-heading{align-items:flex-start;margin-top:22px;gap:8px}.worlds-section-heading h2{font-size:15px}.worlds-section-heading>span{font-size:8px;max-width:95px;text-align:right;line-height:1.6}.world-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card-art{height:82px}.card-content{padding:12px}.card-content h3{font-size:12px}.card-content p{font-size:10px}.card-content>span{font-size:9px}.card-content button{font-size:10px}.page-footer{font-size:8px;gap:10px;align-items:flex-start}.page-footer span:last-child{max-width:120px;text-align:right;line-height:1.5}.modal-backdrop{padding:13px}.game-dialog{padding:20px;max-height:calc(100dvh - 26px)}.game-dialog h2{font-size:24px}.game-dialog h3{font-size:17px}.dialog-top{font-size:8px}.game-dialog p{font-size:12px}.intro-character{height:125px}.runner-track{height:235px}.learned-skills{gap:7px}.learned-skills span{font-size:10px;padding:9px}.friend-photo{height:110px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.map-explorer{left:3%}
+@media(max-width:540px){.map-explorer{left:36%;bottom:10%}}

@@ -33,3 +33,7 @@ export function passwordRules(value: string) {
   return [value.length >= 8, /[A-Z]/.test(value), /[a-z]/.test(value), /[0-9]/.test(value), /[^A-Za-z0-9\s]/.test(value)];
 }
 export function canEnterWorld(index: number, completed: number) { return index >= 0 && index < 4 && index <= completed; }
+
+export type Avatar = "girl" | "boy";
+export function heroLabelFor(avatar: Avatar) { return avatar === "boy" ? "un chico internauta" : "una chica internauta"; }
+export function greetingFor(avatar: Avatar) { return avatar === "boy" ? "¡Muy bien, guardián!" : "¡Muy bien, guardiana!"; }

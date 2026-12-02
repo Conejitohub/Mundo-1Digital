@@ -134,3 +134,24 @@
  .stage-progress{grid-template-columns:1fr auto;gap:10px;margin-top:28px;padding:10px 14px}.stage-progress-track{grid-column:1/-1;grid-row:2}
  .stage-footer{align-items:flex-start;font-size:9px;line-height:1.5}.stage-footer span:last-child{text-align:right;max-width:140px}}
 @media(prefers-reduced-motion:reduce){.stage-card.stage-card,.stage-card-bottom svg,.stage-shell:before{transition:none!important;animation:none!important}}
+
+/* ===== Avatar: ficha de la barra y selector de niña o niño ===== */
+.stage-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;padding:0;border:2px solid oklch(1 0 0 / .92);
+ background:radial-gradient(circle at 32% 26%, oklch(1 0 0 / .95), oklch(.86 .07 215));box-shadow:inset 0 1px 0 oklch(1 0 0 / .9), 0 6px 14px -6px oklch(.45 .12 240 / .6)}
+.stage-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;image-rendering:pixelated}
+.stage-avatar:hover{border-color:var(--aero-sky)}
+.avatar-dialog{text-align:center;border-color:var(--aero-sky);width:540px}
+.avatar-dialog h2{margin-bottom:2px}
+.avatar-dialog>p{margin:0 0 4px}
+.avatar-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 6px}
+.avatar-options .avatar-option{display:flex;flex-direction:column;align-items:center;gap:12px;height:auto;min-height:0;padding:20px 12px 16px;border-radius:22px;white-space:normal;
+ background:var(--aero-glass);border:2px solid oklch(1 0 0 / .85);color:var(--aero-ink);
+ box-shadow:inset 0 1px 0 oklch(1 0 0 / .92), 0 14px 28px -14px color-mix(in oklch, var(--tint) 55%, transparent);
+ transition:transform .2s ease, border-color .2s ease, background .2s ease}
+.avatar-options .avatar-option:hover{transform:translateY(-6px);border-color:var(--tint);background:var(--stage-card-hover);color:var(--aero-ink)}
+.avatar-options .avatar-option img{height:152px;width:auto;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 10px 14px oklch(.45 .12 240 / .35))}
+.avatar-options .avatar-option span{font-size:16px;font-weight:900;letter-spacing:.3px}
+.avatar-girl{--tint:var(--aero-amber)}
+.avatar-boy{--tint:var(--aero-cobalt)}
+@media(max-width:560px){.avatar-dialog{padding:22px 18px}.avatar-options{gap:10px}.avatar-options .avatar-option{padding:14px 8px 12px}
+ .avatar-options .avatar-option img{height:120px}.avatar-options .avatar-option span{font-size:14px}}
